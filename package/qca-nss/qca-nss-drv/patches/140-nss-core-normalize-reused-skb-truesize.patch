@@ -1,0 +1,11 @@
+--- a/nss_core.c
++++ b/nss_core.c
+@@ -2665,6 +2665,8 @@
+ 	 * Reset all the necessary head state information from skb which
+ 	 * we found can be recycled for NSS.
+ 	 */
++	/* Drop stale aggregate accounting before recycling this linear skb. */
++	skb_condense(nbuf);
+ 	skb_dst_drop(nbuf);
+ 
+ 	shinfo = skb_shinfo(nbuf);
